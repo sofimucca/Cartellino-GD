@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Calcolo Orario</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .container { max-width: 300px; display: flex; flex-direction: column; gap: 10px; }
+        input, button { padding: 8px; font-size: 1rem; }
+        label { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <label for="oraInizio">Entrata:</label>
+        <input type="time" id="oraInizio" value="07:00" oninput="aggiungiTempo()">
+
+     
+
+        <label for="oraFine">Uscita:</label>
+        <input type="time" id="oraFine"  value="15:45" readonly>
+    </div>
+
+    <script>
+        function aggiungiTempo() {
+            const inputInizio = document.getElementById('oraInizio').value;
+            if (!inputInizio) return;
+
+            // 1. Dividiamo ore e minuti
+            let [ore, minuti] = inputInizio.split(':').map(Number);
+
+            // 2. Aggiungiamo il tempo (8 ore e 45 minuti)
+            ore += 8;
+            minuti += 45;
+
+            // 3. Gestiamo l'overflow dei minuti
+            if (minuti >= 60) {
+                ore += Math.floor(minuti / 60);
+                minuti = minuti % 60;
+            }
+
+            // 4. Gestiamo l'overflow delle ore (formato 24h)
+            ore = ore % 24;
+
+            // 5. Formattiamo con lo zero iniziale se necessario (es. 09:05)
+            const oreFmt = String(ore).padStart(2, '0');
+            const minFmt = String(minuti).padStart(2, '0');
+
+            document.getElementById('oraFine').value = `${oreFmt}:${minFmt}`;
+        }
+    </script>
+
+</body>
+</html>
